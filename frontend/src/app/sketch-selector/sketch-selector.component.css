@@ -1,0 +1,186 @@
+:host {
+  display: block;
+  margin-bottom: 0;
+  container-type: inline-size;
+}
+
+/* Buttons inside this component do not inherit the parent's
+   encapsulated button styles, so set the basics here. */
+button {
+  font: inherit;
+  cursor: pointer;
+  transition: background .3s ease, border-color .3s ease;
+}
+
+.preset-selector {
+  position: relative;
+}
+
+.preset-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding: 14px 16px;
+  background: #080b0c;
+  border: 1px solid #292929;
+  border-radius: 5px;
+  color: #f1f0e8;
+}
+
+.preset-toggle:hover {
+  background: #0b1517;
+  border-color: #106975;
+}
+
+.preset-toggle > span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.preset-label {
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.2px;
+  color: #55aab4;
+}
+
+.preset-toggle strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dropdown-arrow {
+  color: #55aab4;
+  font-size: 18px;
+  transition: transform .2s ease;
+}
+
+.dropdown-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.preset-dropdown {
+  /* In normal flow so the parent card grows to fit the menu */
+  position: static;
+  margin-top: 10px;
+  padding: 15px;
+  background: #0b0b0b;
+  border: 1px solid #292929;
+  border-radius: 6px;
+}
+
+.preset-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #969696;
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 1px;
+}
+
+/* 2 columns by default (narrow upload card) */
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+
+  max-height: 850px;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: #106975 #080b0c;
+}
+
+.preset-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.preset-grid::-webkit-scrollbar-track {
+  background: #080b0c;
+}
+
+.preset-grid::-webkit-scrollbar-thumb {
+  background: #106975;
+  border-radius: 10px;
+}
+
+/* 4 columns only when the component itself is wide enough */
+@container (min-width: 520px) {
+  .preset-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.preset-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  background: #050505;
+  border: 1px solid #292929;
+  border-radius: 4px;
+  color: #f1f0e8;
+  text-align: left;
+}
+
+.preset-item:hover {
+  background: #081113;
+  border-color: #106975;
+}
+
+.preset-item.selected {
+  border-color: #55aab4;
+  background: #071416;
+}
+
+.preset-image {
+  width: 100%;
+  height: 100px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 3px;
+}
+
+.preset-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.preset-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.preset-info strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.preset-info span {
+  color: #969696;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.selected-indicator {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  background: #106975;
+  color: white;
+  border-radius: 50%;
+  font-size: 11px;
+}

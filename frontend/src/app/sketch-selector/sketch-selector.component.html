@@ -1,0 +1,60 @@
+
+<div class="preset-selector">
+
+  <button
+    type="button"
+    class="preset-toggle"
+    (click)="toggleDropdown()"
+    [attr.aria-expanded]="isOpen"
+  >
+    <span>
+      <span class="preset-label">SAMPLE SKETCHES</span>
+      <strong>Choose a design</strong>
+    </span>
+
+    <span class="dropdown-arrow" [class.rotated]="isOpen">
+      ↓
+    </span>
+  </button>
+
+  <div class="preset-dropdown" *ngIf="isOpen">
+
+    <div class="preset-heading">
+      <span>AVAILABLE DESIGNS</span>
+      <span>{{presets.length}} sketches</span>
+    </div>
+
+    <div class="preset-grid">
+
+      <button
+        type="button"
+        class="preset-item"
+        *ngFor="let preset of presets"
+        [class.selected]="selectedPresetId === preset.id"
+        (click)="selectPreset(preset)"
+      >
+        <div class="preset-image">
+          <img
+            [src]="preset.src"
+            [alt]="preset.name + ' sketch'"
+          >
+        </div>
+
+        <div class="preset-info">
+          <strong>{{preset.name}}</strong>
+          <span>{{preset.description}}</span>
+        </div>
+
+        <span
+          class="selected-indicator"
+          *ngIf="selectedPresetId === preset.id"
+        >
+          ✓
+        </span>
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

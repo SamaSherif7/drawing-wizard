@@ -1,0 +1,208 @@
+<canvas #starfield class="starfield-background" aria-hidden="true"></canvas>
+
+<main class="shell">
+
+  <div class="ambient-light"></div>
+  <div class="ambient-light secondary-light"></div>
+
+  <header>
+    <div class="brand-mark">✳</div>
+
+    <div>
+      <p class="eyebrow">GENERATIVE DESIGN STUDIO</p>
+      <h1>Drawing Wizard</h1>
+    </div>
+
+    <span class="powered">GEMINI AGENT</span>
+  </header>
+
+  <div class="workspace">
+
+    <!-- LEFT COLUMN: sample sketch dropdown only -->
+    <aside class="sidebar-card">
+      <div class="upload-head">
+        <div>
+          <span class="step">01</span>
+          <h3>Sample sketches</h3>
+        </div>
+      </div>
+
+      <app-sketch-selector
+        [selectedId]="selectedPresetId"
+        (sketchSelected)="selectPreset($event)"
+      ></app-sketch-selector>
+    </aside>
+
+    <!-- RIGHT COLUMN -->
+    <section class="intro">
+      <p class="eyebrow">FROM SKETCH TO REALISTIC</p>
+
+      <h2>
+        One sketch. Five models.
+        <em>One result.</em>
+      </h2>
+
+      <p>
+        Upload an edge-map or choose one of our sample sketches.
+        The agent evaluates the generated designs and selects the
+        best result.
+      </p>
+    </section>
+
+    <section class="upload-card">
+
+      <div class="upload-head">
+        <div>
+          <span class="step">02</span>
+          <h3>Your edge-map</h3>
+        </div>
+
+        <span class="hint">PNG · JPG · WEBP · max 12 MB</span>
+      </div>
+
+      <label
+        class="dropzone"
+        [class.has-file]="previewUrl"
+        [class.dragging]="isDragging"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+        for="sketch"
+      >
+        <input
+          id="sketch"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          (change)="onFile($event)"
+          hidden
+        >
+
+        <ng-container *ngIf="!previewUrl">
+          <div class="upload-icon">↑</div>
+          <strong>Choose your sketch</strong>
+          <span>or drop an image here</span>
+        </ng-container>
+
+        <img
+          *ngIf="previewUrl"
+          [src]="previewUrl"
+          alt="Selected shoe edge-map"
+        >
+      </label>
+
+      <div class="actions">
+        <span class="filename">
+          {{selectedPresetName || file?.name || 'No image selected'}}
+        </span>
+
+        <button
+          type="button"
+          (click)="generate()"
+          [disabled]="!file || loading"
+        >
+          {{loading ? 'Working…' : 'Generate'}}
+        </button>
+      </div>
+
+      <p class="error" *ngIf="error">{{error}}</p>
+
+    </section>
+
+    <section class="result" *ngIf="result">
+
+      <div class="section-title">
+        <div>
+          <span class="step">03</span>
+          <h3>Generation result</h3>
+        </div>
+
+        <span class="status">
+          {{result.accepted_by_agent
+            ? 'AGENT ACCEPTED'
+            : 'BEST AVAILABLE RESULT'}}
+        </span>
+      </div>
+
+      <div class="comparison">
+
+        <figure>
+          <img [src]="previewUrl!" alt="Original sketch">
+          <figcaption>ORIGINAL EDGE-MAP</figcaption>
+        </figure>
+
+        <figure>
+          <img [src]="generatedUrl" alt="Generated shoe">
+          <figcaption>GENERATED </figcaption>
+        </figure>
+
+      </div>
+
+      <div class="details">
+
+        <div>
+          <span class="eyebrow">SELECTED MODEL</span>
+          <strong>{{result.model}}</strong>
+        </div>
+
+        <div>
+          <span class="eyebrow">HEURISTIC SCORE</span>
+          <strong>{{result.metrics.score}} / 100</strong>
+        </div>
+
+        <a [href]="generatedUrl" download="drawing-wizard-result.png">
+          Download PNG ↓
+        </a>
+
+      </div>
+
+      <p class="reason">{{result.reason}}</p>
+
+      <div class="metrics">
+
+        <div>
+          <span>Edge alignment</span>
+          <b>{{result.metrics.edge_alignment}}</b>
+        </div>
+
+        <div>
+          <span>Sharpness</span>
+          <b>{{result.metrics.sharpness_laplacian_variance}}</b>
+        </div>
+
+        <div>
+          <span>Contrast</span>
+          <b>{{result.metrics.contrast_std}}</b>
+        </div>
+
+        <div>
+          <span>Clipped pixels</span>
+          <b>{{(result.metrics.near_clipped_pixel_fraction * 100).toFixed(1)}}%</b>
+        </div>
+
+      </div>
+
+      <p class="disclaimer">{{result.metrics.method}}</p>
+
+      <div class="attempts" *ngIf="result.attempts.length">
+
+        <h4>Agent evaluation history</h4>
+
+        <div
+          *ngFor="let a of result.attempts; let i = index"
+          class="attempt"
+        >
+          <span>{{i + 1}}. {{a.model}}</span>
+          <b>{{a.metrics.score}} / 100</b>
+        </div>
+
+      </div>
+      
+    </section>
+  </div>
+
+  <footer>
+    DRAWING WIZARD
+    <span>MS²</span>
+  </footer>
+
+</main>
