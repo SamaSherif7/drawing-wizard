@@ -105,9 +105,20 @@ interface Metrics {
   method: string;
 }
 
+interface RealismEvaluation {
+  anatomy: number;
+  proportions: number;
+  material_realism: number;
+  sketch_consistency: number;
+  artifact_quality: number;
+  explanation?: string;
+}
+
 interface Attempt {
   model: string;
   metrics: Metrics;
+  realism_score: number;
+  realism_evaluation: RealismEvaluation;
   reason?: string;
 }
 
@@ -115,8 +126,8 @@ interface ApiResult {
   image_base64: string;
   model: string;
   metrics: Metrics;
-  realism_score?: number;
-  realism_evaluation?: Record<string, unknown>;
+  realism_score: number;
+  realism_evaluation: RealismEvaluation;
   reason: string;
   comparison?: string;
   attempts: Attempt[];

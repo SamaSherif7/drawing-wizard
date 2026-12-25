@@ -2,7 +2,7 @@ import numpy as np
 from PIL import Image, ImageFilter, ImageStat
 from skimage.metrics import structural_similarity
 def evaluate_image(sketch: Image.Image, generated: Image.Image):
-    """Reference-free visual diagnostics plus edge/shape consistency indicators."""
+   
     out = generated.convert("RGB").resize((128,128))
     gray = np.asarray(out.convert("L"), dtype=np.float32)
     edges = np.asarray(sketch.convert("L").resize((128,128)), dtype=np.float32)

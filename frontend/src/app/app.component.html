@@ -1,3 +1,4 @@
+
 <canvas #starfield class="starfield-background" aria-hidden="true"></canvas>
 
 <main class="shell">
@@ -132,7 +133,7 @@
 
         <figure>
           <img [src]="generatedUrl" alt="Generated shoe">
-          <figcaption>GENERATED </figcaption>
+          <figcaption>GENERATED</figcaption>
         </figure>
 
       </div>
@@ -145,8 +146,8 @@
         </div>
 
         <div>
-          <span class="eyebrow">HEURISTIC SCORE</span>
-          <strong>{{result.metrics.score}} / 100</strong>
+          <span class="eyebrow">GEMINI WEIGHTED SCORE</span>
+          <strong>{{result.realism_score}} / 100</strong>
         </div>
 
         <a [href]="generatedUrl" download="drawing-wizard-result.png">
@@ -155,33 +156,39 @@
 
       </div>
 
-      <p class="reason">{{result.reason}}</p>
+      <!-- Gemini's individual evaluation criteria -->
+      <div class="gemini-evaluation" *ngIf="result.realism_evaluation">
 
-      <div class="metrics">
+        <h4>Gemini Vision Evaluation</h4>
 
-        <div>
-          <span>Edge alignment</span>
-          <b>{{result.metrics.edge_alignment}}</b>
+        <div class="evaluation-row">
+          <span>Anatomy </span>
+          <b>{{result.realism_evaluation.anatomy}} / 100</b>
         </div>
 
-        <div>
-          <span>Sharpness</span>
-          <b>{{result.metrics.sharpness_laplacian_variance}}</b>
+        <div class="evaluation-row">
+          <span>Proportions </span>
+          <b>{{result.realism_evaluation.proportions}} / 100</b>
         </div>
 
-        <div>
-          <span>Contrast</span>
-          <b>{{result.metrics.contrast_std}}</b>
+        <div class="evaluation-row">
+          <span>Material Realism </span>
+          <b>{{result.realism_evaluation.material_realism}} / 100</b>
         </div>
 
-        <div>
-          <span>Clipped pixels</span>
-          <b>{{(result.metrics.near_clipped_pixel_fraction * 100).toFixed(1)}}%</b>
+        <div class="evaluation-row">
+          <span>Sketch Consistency </span>
+          <b>{{result.realism_evaluation.sketch_consistency}} / 100</b>
+        </div>
+
+        <div class="evaluation-row">
+          <span>Artifact Quality </span>
+          <b>{{result.realism_evaluation.artifact_quality}} / 100</b>
         </div>
 
       </div>
 
-      <p class="disclaimer">{{result.metrics.method}}</p>
+      <p class="reason">{{result.reason}}</p>
 
       <div class="attempts" *ngIf="result.attempts.length">
 
@@ -192,11 +199,11 @@
           class="attempt"
         >
           <span>{{i + 1}}. {{a.model}}</span>
-          <b>{{a.metrics.score}} / 100</b>
+          <b>{{a.realism_score}} / 100</b>
         </div>
 
       </div>
-      
+
     </section>
   </div>
 
